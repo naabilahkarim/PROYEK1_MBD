@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres_nabilah:
+    image: postgres:15
+    container_name: postgres_nabilah
+    env_file:
+      - .env
+    ports:
+      - "22120:5432"    # 22 + NIM 120
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - uts_network
+
+  pgadmin_nabilah:
+    image: dpage/pgadmin4
+    container_name: pgadmin_nabilah
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@mail.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "44120:80"      # 44 + NIM 120
+    depends_on:
+      - postgres_nabilah
+    networks:
+      - uts_network
+
+volumes:
+  postgres_data:
+
+networks:
+  uts_network:
